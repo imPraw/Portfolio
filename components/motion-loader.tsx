@@ -13,16 +13,10 @@ export function MotionLoader() {
       dispose = reduced.matches ? undefined : startMotion();
     }
 
-    function skipIntro(event: KeyboardEvent) {
-      if (event.key === "Escape") document.documentElement.dataset.skipIntro = "true";
-    }
-
     update();
     reduced.addEventListener("change", update);
-    window.addEventListener("keydown", skipIntro);
     return () => {
       reduced.removeEventListener("change", update);
-      window.removeEventListener("keydown", skipIntro);
       dispose?.();
     };
   }, []);

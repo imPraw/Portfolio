@@ -116,7 +116,7 @@ export const archiveDescriptions: Record<string, string> = {
   "C-SimpleBankingSystem": "Console banking simulation written in C#.",
   CPP_Assignment: "C++ coursework and programming exercises.",
   "DCS403-AssignmentsBN240217": "Weekly C++ assignments and algorithm exercises.",
-  Portfolio: "Earlier personal portfolio built in HTML, CSS, and JavaScript.",
+  Portfolio: "Source for this portfolio, built with Next.js and TypeScript.",
   PraroraPortfolioSite: "Portfolio site for Prarora Koirala.",
   pratyush_python_assignment: "Python coursework in Jupyter notebooks.",
   "Web-Development": "Coursework in browser-based web development.",

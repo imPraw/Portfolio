@@ -1,6 +1,7 @@
-import Image, { getImageProps } from "next/image";
-import { AudioLines, Blocks, Code2, Cpu, Globe, Mail, Star, Terminal } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, AudioLines, Blocks, Code2, Cpu, Globe, Mail, Star, Terminal } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
+import { EclipseHero } from "@/components/eclipse-hero";
 import { Activity } from "@/components/activity";
 import { ProjectArt } from "@/components/project-art";
 import { Controls, CopyEmail, EmailLink, RepositoryArchive, SkillExplorer } from "@/components/interactive";
@@ -12,15 +13,6 @@ import { getSiteUrl } from "@/lib/site-url";
 export const revalidate = 86400;
 
 const indexIcons = { agent: Cpu, insurance: Blocks, glass: AudioLines, chess: Code2 };
-const heroImage = {
-  alt: "Portrait of Praw overlooking a futuristic skyline during an eclipse",
-  fill: true,
-  quality: 80,
-  fetchPriority: "high",
-  loading: "eager",
-} as const;
-const { props: heroDesktop } = getImageProps({ ...heroImage, src: "/media/eclipse.webp", sizes: "(max-width: 850px) 155vw, 100vw" });
-const mobileHeroSizes = "(max-width: 400px) 430px, 520px";
 
 function BackgroundSection({ id, title, entries }: { id: string; title: string; entries: typeof experience }) {
   const heading = `${id}-title`;
@@ -60,38 +52,25 @@ export default async function Home() {
       <Controls />
       <MotionLoader />
       <main id="main">
-        <section id="top" className="hero" aria-labelledby="hero-title">
-          <picture className="hero-visual">
-            <source media="(max-width: 640px)" type="image/avif" srcSet="/media/eclipse-mobile-small.avif 560w, /media/eclipse-mobile.avif 840w" sizes={mobileHeroSizes} />
-            <source media="(max-width: 640px)" type="image/webp" srcSet="/media/eclipse-mobile-small.webp 560w, /media/eclipse-mobile.webp 840w" sizes={mobileHeroSizes} />
-            <img {...heroDesktop} decoding="sync" />
-          </picture>
-          <div className="hero-shade" />
-          <div className="shell hero-shell">
-            <div className="hero-mast"><span>Personal portfolio</span><span><Globe size={14} aria-hidden="true" /> Kathmandu, Nepal</span></div>
-            <div className="hero-copy">
-              <p className="hero-eyebrow hero-enter">Computer science student</p>
-              <h1 id="hero-title"><span className="hero-enter">Pratyush</span><em className="hero-enter hero-accent">Halwai.</em></h1>
-              <p className="hero-intro hero-enter">I go by Praw. I build tools for everyday tasks, from sorting an inbox to playing a favorite track.</p>
-              <div className="hero-actions hero-enter">
-                <a className="button primary" href="#work">Explore my work</a>
-                <a className="button hero-secondary" href={person.github}><FaGithub size={17} aria-hidden="true" /> GitHub</a>
-              </div>
-            </div>
-            <nav className="project-index" aria-label="Featured project shortcuts">
-              {projects.map((project) => {
-                const Icon = indexIcons[project.id];
-                return <a key={project.id} href={`#${project.id}`}><Icon size={21} strokeWidth={1.5} aria-hidden="true" /><span>{project.name}</span></a>;
-              })}
-            </nav>
-          </div>
-        </section>
+        <EclipseHero />
 
         <section className="section shell work" id="work" aria-labelledby="work-title">
           <div className="section-head" data-reveal>
             <h2 id="work-title">Selected work.</h2>
-            <a className="text-link archive-jump" href="#more">Browse repository archive</a>
+            <a className="text-link archive-jump" href="#more">Repository archive <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
+          <nav className="project-index" aria-label="Featured project shortcuts">
+            {projects.map((project) => {
+              const Icon = indexIcons[project.id];
+              return (
+                <a key={project.id} href={`#${project.id}`}>
+                  <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <span>{project.name}</span>
+                  <ArrowUpRight className="project-index-arrow" size={14} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
           {projects.map((project) => {
             const repo = data.repos.find(({ name }) => name === project.repo);
             const url = repo?.url ?? `${person.github}/${project.repo}`;

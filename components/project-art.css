@@ -1,6 +1,33 @@
 .project-art .art-canvas {
+  position: relative;
+  perspective: 1100px;
   min-height: 0;
   padding: clamp(1rem, 3vw, 2.75rem);
+}
+.art-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10%;
+  border-radius: 18px;
+  background: #1511245e;
+  filter: blur(24px);
+  transform: translate(4%, 7%);
+  pointer-events: none;
+}
+.project-art .mock-window { position: relative; }
+@keyframes project-perspective {
+  from { transform: translateY(12px) rotateX(7deg) rotateY(-5deg) scale(.965); }
+  to { transform: translateY(-3px) rotateX(0) rotateY(0) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-art { view-timeline-name: --preview; }
+    .project-art .mock-window {
+      animation: project-perspective 1s linear both;
+      animation-timeline: --preview;
+      animation-range: entry 0% cover 60%;
+    }
+  }
 }
 .project-art .art-kicker { letter-spacing: .065em; text-transform: uppercase; }
 .project-art figcaption { line-height: 1.6; }

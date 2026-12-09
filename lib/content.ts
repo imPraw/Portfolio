@@ -27,7 +27,6 @@ export type Project = {
   headline: string;
   problem: string;
   solution: string;
-  role: string;
   stack: readonly string[];
   file: string;
   snippet: string;
@@ -43,7 +42,6 @@ export const projects: Project[] = [
     headline: "A calmer inbox.",
     problem: "Routine emails take time to sort, especially when a straightforward reply is all they need.",
     solution: "A Python workflow separates instructions from execution and uses rules and confidence scores to classify email before deciding how to respond.",
-    role: "Python workflow implementation",
     stack: ["Python", "Gmail API", "DOE"],
     file: "execution/classify_and_reply.py",
     snippet: "def score_rules(subject, body):\n    text = f\"{subject}\\n{body}\".lower()\n    cleaned = re.sub(r\"\\s+\", \" \", text).strip()",
@@ -56,7 +54,6 @@ export const projects: Project[] = [
     headline: "From policy to claim.",
     problem: "Policies and claims need a shared view, with access scoped to the person using it.",
     solution: "An ASP.NET Core application connects a Razor dashboard to role-aware claim endpoints and SQLite-backed records through Entity Framework Core.",
-    role: "ASP.NET Core application development",
     stack: ["C#", "ASP.NET Core", "Razor", "EF Core", "SQLite"],
     file: "Controllers/ClaimsApiController.cs",
     snippet: "var query = _context.Claims\n    .Include(c => c.InsurancePolicy)\n    .Include(c => c.User)\n    .AsQueryable();",
@@ -69,7 +66,6 @@ export const projects: Project[] = [
     headline: "Music, in focus.",
     problem: "Give a small playlist a dedicated interface with room for artwork and familiar controls.",
     solution: "An HTML audio player pairs glass styling and animated artwork with custom seek, skip, loop, and shuffle controls in vanilla JavaScript.",
-    role: "Interface design and JavaScript playback",
     stack: ["JavaScript", "HTML", "CSS", "HTML Audio"],
     file: "index.js",
     snippet: "audio.addEventListener('timeupdate',()=> {\n    const progress = (audio.currentTime/audio.duration)*100\n    progress_slider.value = progress || 0;\n})",
@@ -82,7 +78,6 @@ export const projects: Project[] = [
     headline: "An eight-by-eight experiment.",
     problem: "How do you turn a coordinate like e2 into a move on a text-based board?",
     solution: "A command-line prototype maps algebraic coordinates to an 8×8 list, alternates turns, and checks movement for kings and pawns.",
-    role: "Python board and move logic",
     stack: ["Python", "Command line"],
     file: "chess.py",
     snippet: "def pos_to_index(pos):\n    col = ord(pos[0]) - ord('a')\n    row = 8 - int(pos[1])\n    return row, col",

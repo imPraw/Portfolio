@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, AudioLines, Blocks, Code2, Cpu, Globe, Mail, Star, Terminal } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
-import { StudioHero } from "@/components/studio-hero";
+import { EclipseHero } from "@/components/eclipse-hero";
 import { Activity } from "@/components/activity";
 import { ProjectArt } from "@/components/project-art";
 import { Controls, CopyEmail, EmailLink, RepositoryArchive, SkillExplorer } from "@/components/interactive";
@@ -12,7 +12,6 @@ import { getSiteUrl } from "@/lib/site-url";
 
 export const revalidate = 86400;
 
-const orderedProjects = [...projects.filter(project => project.id === "glass"), ...projects.filter(project => project.id !== "glass")];
 const indexIcons = { agent: Cpu, insurance: Blocks, glass: AudioLines, chess: Code2 };
 
 function BackgroundSection({ id, title, entries }: { id: string; title: string; entries: typeof experience }) {
@@ -53,7 +52,7 @@ export default async function Home() {
       <Controls />
       <MotionLoader />
       <main id="main">
-        <StudioHero />
+        <EclipseHero />
 
         <section className="section shell work" id="work" aria-labelledby="work-title">
           <div className="section-head" data-reveal>
@@ -61,7 +60,7 @@ export default async function Home() {
             <a className="text-link archive-jump" href="#more">Repository archive <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
           <nav className="project-index" aria-label="Featured project shortcuts">
-            {orderedProjects.map((project) => {
+            {projects.map((project) => {
               const Icon = indexIcons[project.id];
               return (
                 <a key={project.id} href={`#${project.id}`}>
@@ -72,16 +71,16 @@ export default async function Home() {
               );
             })}
           </nav>
-          {orderedProjects.map((project) => {
+          {projects.map((project) => {
             const repo = data.repos.find(({ name }) => name === project.repo);
             const url = repo?.url ?? `${person.github}/${project.repo}`;
             return (
-              <article className={project.id === "glass" ? "project project-feature" : "project"} id={project.id} key={project.id}>
+              <article className="project" id={project.id} key={project.id}>
                 <div className="project-detail">
                   <p className="label">{project.discipline}</p>
                   <h3>{project.name}</h3>
                   <p className="muted">{project.problem}</p>
-                  <p className="muted">{project.solution}</p><p className="project-role">My role · {project.role}</p>
+                  <p className="muted">{project.solution}</p>
                   <ul className="chips" aria-label="Technologies">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
                   <div className="project-actions">
                     {project.demoUrl && <a className="button primary" href={project.demoUrl}><Globe size={16} /> Live demo</a>}
@@ -110,7 +109,7 @@ export default async function Home() {
             <p className="muted">Lately, that has meant writing Python automation, building C# applications, and paying close attention to how the browser interfaces I make feel to use.</p>
           </div>
           <figure className="about-portrait">
-            <div><Image src="/media/portrait.webp" alt="Portrait of Pratyush Halwai" width={750} height={941} sizes="(max-width: 760px) 80vw, 365px" /></div>
+            <div><Image src="/media/portrait.webp" alt="A closer view of Praw in the eclipse portrait" width={750} height={941} sizes="(max-width: 760px) 80vw, 365px" /></div>
             <figcaption>Pratyush Halwai <span>@imPraw</span></figcaption>
           </figure>
         </section>
@@ -135,7 +134,7 @@ export default async function Home() {
             <p className="label"><Mail size={16} /> Get in touch</p>
             <h2 id="contact-title" data-reveal>Let’s build<br />something.</h2>
             <p>Have a project in mind or something interesting to share? I’d like to hear from you.</p>
-            <div className="contact-actions"><EmailLink /><CopyEmail /><a className="button secondary" href="/resume">Résumé <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+            <div className="contact-actions"><EmailLink /><CopyEmail /></div>
             <div className="socials">
               <a href={person.github}><FaGithub size={17} aria-hidden="true" /> GitHub</a>
               <a href={person.linkedin}><FaLinkedin size={17} aria-hidden="true" /> LinkedIn</a>

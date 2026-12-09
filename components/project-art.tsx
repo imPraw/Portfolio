@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AudioLines, Braces, ChevronRight, FileText, GitBranch, LayoutGrid, Mail, Shield, Terminal, Users } from "lucide-react";
+import { AudioLines, Braces, ChevronRight, FileText, GitBranch, LayoutGrid, Mail, Play, Repeat, Shield, Shuffle, SkipBack, SkipForward, Terminal, Users } from "lucide-react";
 import type { Project } from "@/lib/content";
 import "./project-art.css";
 
@@ -53,9 +53,16 @@ export function ProjectArt({ project }: { project: Project }) {
           </div>
         )}
         {project.id === "glass" && (
-          <div className="mock-window glass-window">
+          <div className="mock-window glass-window" aria-hidden="true">
             <div className="mock-titlebar"><AudioLines size={15} /> Glasswave <span className="window-controls">···</span></div>
-            <Image className="glass-capture" src="/media/glasswave.jpg" width={1050} height={660} sizes="(max-width: 850px) 85vw, 650px" alt="Glasswave style study with glass controls and circular album artwork" />
+            <div className="glass-stage">
+              <div className="glass-track">Duvet <span>Boa</span></div>
+              <Image className="glass-disc" src="/media/glasswave-album.webp" alt="" width={200} height={200} />
+              <div className="glass-controls">
+                <div className="glass-progress" />
+                <div className="glass-transport"><Shuffle /><SkipBack /><Play /><SkipForward /><Repeat /></div>
+              </div>
+            </div>
           </div>
         )}
         {project.id === "chess" && (
@@ -73,7 +80,7 @@ export function ProjectArt({ project }: { project: Project }) {
         )}
       </div>
       <figcaption>
-        {project.id === "glass" ? <>Style study using the project’s alternate stylesheet <span aria-hidden="true">·</span> <a href="/media/glasswave-source.jpg">Original capture</a></> : captions[project.id]}
+        {project.id === "glass" ? <>Player illustration with layered album art and playback controls <span aria-hidden="true">·</span> <a href="/media/glasswave-source.jpg">Original capture</a></> : captions[project.id]}
       </figcaption>
     </figure>
   );

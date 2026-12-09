@@ -124,7 +124,6 @@ h2 { margin-top: 12px; font-size: clamp(2.7rem, 7.1vw, 6.7rem); font-weight: 610
 .mock-table > div:first-child { background: #362745; }
 .mock-table > div span:last-child { color: #dcc7ff; }
 .glass-window { max-width: 590px; }
-.glass-capture { width: 100%; height: auto; aspect-ratio: 1050/660; object-fit: contain; }
 .chess-screen { display: flex; gap: clamp(8px, 3vw, 36px); align-items: center; }
 .mock-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(69%, 240px); overflow: hidden; border-radius: 6px; }
 .mock-board span { display: grid; place-items: center; aspect-ratio: 1; font: 700 clamp(.57rem, 2vw, 1.3rem)/1 "Segoe UI Symbol", sans-serif; background: #37294a; color: #f5edff; }

@@ -331,3 +331,41 @@ rect.calendar-cell:hover { stroke: var(--accent); }
   .project-index .project-index-arrow { display: none; }
 }
 .icon-button kbd { white-space: nowrap; }
+
+:root { --accent: #d4c9ff; --accent-ink: #242033; }
+:root[data-theme="light"] { --accent: #544184; }
+.work .project-feature { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 4vw, 45px); }
+.project-feature .project-sticky { grid-row: 1; }
+.project-feature .project-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6%; }
+.project-feature .project-detail > :is(.label, h3, .chips, .project-actions, .source) { grid-column: 1 / -1; }
+.project-feature .art-canvas { min-height: 0; aspect-ratio: auto; padding: clamp(24px, 5vw, 72px); background: radial-gradient(ellipse at 52% 35%, #4a4858, #1e1e25 75%); }
+.project-feature .glass-window { max-width: min(100%, 510px); }
+.project-role { color: var(--muted); font: 500 .78rem/1.5 var(--mono); margin-block: 16px 0; }
+.project-feature .project-role { grid-column: 1 / -1; }
+.about-portrait img { transition: transform .35s var(--curve); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-portrait img { animation: portrait-travel 1s linear both; animation-timeline: view(); }
+    @keyframes portrait-travel { from { transform: translateY(-4%); } to { transform: translateY(2%); } }
+  }
+}
+.contact { background: radial-gradient(ellipse at 84% 110%, color-mix(in srgb,var(--accent) 13%,var(--bg)),var(--bg) 72%); }
+.resume { max-width: 800px; padding-block: 36px 80px; }
+.resume h1 { font: 400 clamp(3rem, 9vw, 6rem)/.95 var(--font-display), Georgia, serif; margin-block: 28px 16px; }
+.resume p { color: var(--muted); margin: 4px 0; }
+.resume p a, .resume h3 a { text-decoration: underline; text-underline-offset: 3px; }
+.resume section { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 15px; }
+.resume h2 { font-size: 1.65rem; margin-bottom: 14px; }
+.resume h3 { font-weight: 650; }
+.resume section div + div { margin-top: 16px; }
+@media (max-width: 640px) {
+  .project-feature .project-detail { display: block; }
+}
+@media print {
+  .resume { width: 100%; max-width: none; padding: 0; color: #000; background: #fff; font-size: 10pt; }
+  body:has(.resume) { color: #000; background: #fff; }
+  .resume p { color: #222; }
+  .resume-back { display: none; }
+  .resume h1 { font-size: 36pt; }
+  .resume section div { break-inside: avoid; }
+}

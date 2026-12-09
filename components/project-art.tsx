@@ -56,8 +56,8 @@ export function ProjectArt({ project }: { project: Project }) {
           <div className="mock-window glass-window" aria-hidden="true">
             <div className="mock-titlebar"><AudioLines size={15} /> Glasswave <span className="window-controls">···</span></div>
             <div className="glass-stage">
-              <div className="glass-track">Duvet <span>Boa</span></div>
               <Image className="glass-disc" src="/media/glasswave-album.webp" alt="" width={200} height={200} />
+              <div className="glass-track">Duvet <span>Boa</span></div>
               <div className="glass-controls">
                 <div className="glass-progress" />
                 <div className="glass-transport"><Shuffle /><SkipBack /><Play /><SkipForward /><Repeat /></div>
@@ -80,7 +80,7 @@ export function ProjectArt({ project }: { project: Project }) {
         )}
       </div>
       <figcaption>
-        {project.id === "glass" ? <>Player illustration with layered album art and playback controls <span aria-hidden="true">·</span> <a href="/media/glasswave-source.jpg">Original capture</a></> : captions[project.id]}
+        {project.id === "glass" ? <>Player illustration <span aria-hidden="true">·</span> <a href="/media/glasswave.jpg">Styled capture</a> <span aria-hidden="true">·</span> <a href="/media/glasswave-source.jpg">Original capture</a></> : captions[project.id]}
       </figcaption>
     </figure>
   );

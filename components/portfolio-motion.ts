@@ -1,5 +1,5 @@
-function animateEclipse(scene: HTMLElement) {
-  const stage = scene.querySelector<HTMLElement>(".eclipse-stage");
+function animateStudio(scene: HTMLElement) {
+  const stage = scene.querySelector<HTMLElement>(".studio-stage");
   if (!stage) return () => {};
 
   const events = new AbortController();
@@ -18,7 +18,7 @@ function animateEclipse(scene: HTMLElement) {
     const travel = bounds.height - stage.offsetHeight;
     const displacement = travel > 0
       ? (stage.getBoundingClientRect().top - bounds.top) / travel
-      : -bounds.top / bounds.height;
+      : 0;
     const progress = Math.max(0, Math.min(1, displacement));
     scene.style.setProperty("--travel", progress.toFixed(4));
     scene.style.setProperty("--look-x", lookX.toFixed(3));
@@ -57,8 +57,8 @@ function animateEclipse(scene: HTMLElement) {
 }
 
 export function startMotion() {
-  const scene = document.querySelector<HTMLElement>(".eclipse-sequence");
-  const stopEclipse = scene && animateEclipse(scene);
+  const scene = document.querySelector<HTMLElement>(".studio-sequence");
+  const stopStudio = scene && animateStudio(scene);
   const animations = new Set<Animation>();
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -78,7 +78,7 @@ export function startMotion() {
   }
 
   return () => {
-    stopEclipse?.();
+    stopStudio?.();
     observer.disconnect();
     animations.forEach((animation) => animation.cancel());
   };

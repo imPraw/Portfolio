@@ -1,7 +1,7 @@
 # Visual direction
 
-The hero combines a clean eclipse skyline, live display type and a transparent cutout of the original portrait. As the visitor scrolls, the skyline slowly brightens and the title passes behind Praw. The portrait travels furthest. On touchscreens the scene follows the page's natural scroll. Visitors who prefer reduced motion see the still composition.
+Glasswave sets the material and lighting for the portfolio. Layer a metal edge, a charcoal face, the album artwork, and translucent controls in CSS perspective. The wide-screen opening begins at an oblique angle, then turns face-on and moves toward the artwork as the visitor scrolls. Repeat the album, track order, and controls in the featured case study. Retain the styled and original project captures as evidence.
 
-Start with identity, follow with a short first-person introduction, then give each featured project a large framed preview and room for its implementation story. Use actual project captures where possible and visible labels on illustrations. Align the skill explorer, GitHub activity, timeline, and repository archive to the same grid. End with a direct invitation and a copyable email address.
+Use Instrument Serif for display text, Geist for body text, and Geist Mono for metadata. The player supplies the lavender accent. The mobile opening uses a still perspective with the same artwork. The wide-screen poster holds the opening composition while the live artwork decodes. Reduced motion uses a still HTML composition.
 
-Instrument Serif sets the portfolio name and section headings. Geist sets body text and project titles. Geist Mono sets file names and metadata. The eclipse’s warm rim supplies the accent for both themes.
+The résumé uses the same experience, education, and project records as the portfolio and has a print layout.

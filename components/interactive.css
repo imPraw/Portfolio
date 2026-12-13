@@ -8,7 +8,7 @@
 }
 .nav-shell {
   min-height: calc(var(--header-height) - 1px);
-  width: min(100% - clamp(36px, 10vw, 152px), 1240px);
+  width: min(100% - clamp(36px, 10vw, 152px), 1220px);
   margin: auto;
   display: flex;
   align-items: center;
@@ -46,6 +46,9 @@
 .nav-links a[aria-current="location"] {
   color: var(--accent);
 }
+@media (min-width: 1101px) {
+  .nav-shell { width: min(84%,1540px); }
+}
 @media (max-width: 700px) {
   :root { --header-height: 57px; }
   .nav-shell { width: calc(100% - 24px); gap: 6px; }
@@ -53,14 +56,15 @@
   .nav-actions kbd { display: none; }
   .nav-actions .icon-button { padding: 0; min-width: 36px; }
   .nav-links { gap: 0; }
+  .nav-shell .wordmark { font-size: 1.21rem; }
   .nav-links a { font-size: .77rem; padding: 0 7px; }
 }
 @media (max-width: 460px) {
   .nav-shell .wordmark::before { display: none; }
   .nav-shell { gap: 4px; }
-  .nav-links a { padding: 0 5px; }
+  .nav-links a { padding: 0 4px; font-size: .74rem; }
 }
-@media (max-width: 370px) {
+@media (max-width: 375px) {
   .nav-links a { width: 34px; padding: 0; }
   .nav-links svg { display: block; }
   .nav-links span { display: none; }
@@ -85,9 +89,9 @@
   min-height: 2.75rem;
 }
 
-.copy-wrap .copy-status:not(:empty) {
-  position: static;
-  display: block;
-  max-width: 24ch;
-  margin-top: .4rem;
+
+@media (max-width: 348px) {
+  .nav-links a { width: 30px; }
+  .nav-actions .icon-button { min-width: 32px; }
+  .nav-shell { gap: 2px; width: calc(100% - 14px); }
 }

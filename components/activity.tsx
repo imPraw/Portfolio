@@ -77,10 +77,10 @@ const eventNames: Record<string, string> = {
 export function Activity({ data }: { data: Awaited<ReturnType<typeof getGitHubData>> }) {
   const languageTotal = data.languages.reduce((total, [, bytes]) => total + bytes, 0);
   return (
-    <section className="section shell" id="activity" aria-labelledby="activity-title">
+    <section className="activity" aria-labelledby="activity-title">
       <div className="section-head" data-reveal>
         <p className="label"><FaGithub size={15} aria-hidden="true" /> GitHub activity</p>
-        <h2 id="activity-title">In the open.</h2>
+        <h2 id="activity-title">Contributions</h2>
       </div>
       <div className="activity-grid">
         <Calendar days={data.days} />

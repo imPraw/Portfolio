@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { person } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./universe.css";
 
 const geist = localFont({ src: "./fonts/geist.woff2", variable: "--font-geist", weight: "100 900", display: "swap" });
 const display = localFont({ src: "./fonts/instrument-serif.ttf", variable: "--font-display", weight: "400", display: "swap" });
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#101216" };
+export const viewport: Viewport = { themeColor: "#090d13" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

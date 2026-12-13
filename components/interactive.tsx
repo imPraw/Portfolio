@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import dynamic from "next/dynamic";
+import { MotionSwitch } from "./motion-loader";
 import { BriefcaseBusiness, Check, Copy, Layers, Mail, Moon, Search, Sun, UserRound, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { archiveDescriptions, person, projects, sections, skillGroups } from "@/lib/content";
@@ -45,7 +45,7 @@ function openGmailApp(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function EmailLink() {
-  return <a className="button primary" {...gmailLink} onClick={openGmailApp} aria-label={`Compose in Gmail to ${person.email}`}><Mail size={16} aria-hidden="true" />{person.email}</a>;
+  return <a className="email-address" {...gmailLink} onClick={openGmailApp} aria-label={`Compose in Gmail to ${person.email}`}>{person.email}</a>;
 }
 
 const commands = [
@@ -54,11 +54,10 @@ const commands = [
   { name: "GitHub profile", href: person.github },
   { name: "Email Praw", href: gmailComposeUrl },
 ];
-const SkillMotion = dynamic(() => import("./skill-motion"), { ssr: false });
 const primaryLinks = [
   { href: "#work", label: "Work", icon: BriefcaseBusiness },
-  { href: "#about", label: "About", icon: UserRound },
   { href: "#stack", label: "Stack", icon: Layers },
+  { href: "#about", label: "About", icon: UserRound },
   { href: "#contact", label: "Contact", icon: Mail },
 ];
 
@@ -85,19 +84,23 @@ export function Controls() {
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light");
     if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) setModifier("⌘");
-    let observer: IntersectionObserver;
+    const chapters = [...document.querySelectorAll<HTMLElement>("main section[id]")];
     function observeSections() {
-      observer?.disconnect();
-      const marker = Math.round(window.innerHeight * .22);
-      observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setSection(`#${entry.target.id}`);
-        }
-      }, { rootMargin: `-${marker}px 0px -${window.innerHeight - marker - 1}px 0px` });
-      document.querySelectorAll("main section[id]").forEach((element) => observer.observe(element));
+      // About and Contact share the same row on desktop.
+      const marker = window.innerHeight * .42;
+      let current = "";
+      for (const chapter of chapters) {
+        const bounds = chapter.getBoundingClientRect();
+        if (bounds.top > marker || bounds.bottom < marker) continue;
+        current = "#" + chapter.id;
+        if (chapter.id !== "about" || location.hash !== "#contact") break;
+      }
+      if (current) setSection(current);
     }
     observeSections();
+    window.addEventListener("scroll", observeSections, { passive: true });
     window.addEventListener("resize", observeSections);
+    window.addEventListener("hashchange", observeSections);
     function shortcut(event: globalThis.KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -106,7 +109,8 @@ export function Controls() {
     }
     window.addEventListener("keydown", shortcut);
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", observeSections);
+      window.removeEventListener("hashchange", observeSections);
       window.removeEventListener("resize", observeSections);
       window.removeEventListener("keydown", shortcut);
     };
@@ -148,6 +152,7 @@ export function Controls() {
             <button className="icon-button palette-trigger" type="button" onClick={openPalette} aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k" title="Command palette">
               <Search size={17} /><kbd aria-hidden="true">{modifier} K</kbd>
             </button>
+            <MotionSwitch />
             <button className="icon-button" type="button" aria-pressed={light} aria-label="Light theme" title="Toggle light theme" onClick={toggleTheme}>
               <Sun className="sun-icon" size={18} /><Moon className="moon-icon" size={18} />
             </button>
@@ -191,13 +196,12 @@ export function Controls() {
 }
 
 export function SkillExplorer() {
-  const [selection, setSelected] = useState<number | null>(null);
-  const selected = selection ?? 0;
-  const panel = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(0);
   const group = skillGroups[selected];
   return (
     <div className="skill-explorer">
-      <div className="skill-tabs" role="tablist" aria-label="Skill categories" aria-orientation="vertical">
+      <div className="skill-tabs" role="tablist" aria-label="Skill categories">
+        <div className="orbits" data-scene="orbits" aria-hidden="true" />
         {skillGroups.map(({ name }, index) => (
           <button key={name} id={`skill-${index}`} role="tab" type="button" aria-selected={selected === index} aria-controls="skill-panel" tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={(event) => {
             const columns = window.getComputedStyle(event.currentTarget.parentElement!).gridTemplateColumns;
@@ -208,16 +212,18 @@ export function SkillExplorer() {
             event.preventDefault();
             setSelected(next);
             document.getElementById(`skill-${next}`)?.focus();
-          }}>{name}</button>
+          }}>
+            <span className="tool" aria-hidden="true" data-scene={["code", "cube", "planet", "torus"][index]} />
+            <span className="tool-label">{name}</span>
+          </button>
         ))}
       </div>
       <div id="skill-panel" className="skill-panel" role="tabpanel" aria-labelledby={`skill-${selected}`} tabIndex={0}>
-        <div ref={panel}>
-          <h3>{group.name}</h3><p className="muted">{group.intro}</p>
+        <div key={selected} className="skill-info">
+          <p className="muted">{group.intro}</p>
           <ul className="skill-chips">{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
           <a className="text-link" href={`${person.github}/${group.repo}`}><FaGithub size={16} aria-hidden="true" /> See it in code</a>
         </div>
-        {selection !== null && <SkillMotion panel={panel} selected={selected} />}
       </div>
     </div>
   );
@@ -293,8 +299,8 @@ export function CopyEmail() {
 
   return (
     <div className="copy-wrap">
-      <button className="button secondary copy" type="button" onClick={copy}>{message === "Email copied" ? <Check size={16} /> : <Copy size={16} />} {message === "Email copied" ? "Copied" : "Copy email"}</button>
-      <span className={message === "Email copied" ? "sr-only" : "copy-status"} role="status">{message}</span>
+      <button className="icon-button copy" type="button" title="Copy email" aria-label="Copy email" onClick={copy}>{message === "Email copied" ? <Check size={16} /> : <Copy size={16} />}</button>
+      <span className="copy-status" role="status">{message}</span>
     </div>
   );
 }

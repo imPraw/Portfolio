@@ -10,8 +10,8 @@ export const person = {
 
 export const sections = [
   { id: "work", label: "Work" },
-  { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
+  { id: "about", label: "About" },
   { id: "activity", label: "Activity" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
